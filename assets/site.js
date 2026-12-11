@@ -1,16 +1,25 @@
 (() => {
   "use strict";
+
   const root = document.documentElement;
   const safeGet = (key, fallback) => {
-    try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
-    catch (_) { return fallback; }
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    } catch (_) {
+      return fallback;
+    }
   };
   const safeSet = (key, value) => {
     try { localStorage.setItem(key, value); } catch (_) {}
   };
 
-  const savedTheme = safeGet("rafiq-site-theme", "dark");
-  root.dataset.theme = savedTheme === "light" ? "light" : "dark";
+  // Respect the visitor's saved choice, or the device preference on first visit.
+  const savedTheme = safeGet("rafiq-site-theme", "");
+  const prefersLight = window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches;
+  root.dataset.theme = savedTheme === "light" || (!savedTheme && prefersLight) ? "light" : "dark";
+
   const themeButton = document.querySelector("[data-theme-toggle]");
   const renderTheme = () => {
     if (!themeButton) return;
@@ -27,37 +36,62 @@
       safeSet("rafiq-site-theme", root.dataset.theme);
       renderTheme();
     });
+    window.addEventListener("storage", event => {
+      if (event.key !== "rafiq-site-theme" || !event.newValue) return;
+      root.dataset.theme = event.newValue === "light" ? "light" : "dark";
+      renderTheme();
+    });
   }
 
+  // Mobile navigation: close on selection, outside tap, or Escape.
   const menuButton = document.querySelector("[data-menu-toggle]");
   const nav = document.getElementById("main-nav");
   if (menuButton && nav) {
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = false) => {
       nav.classList.remove("is-open");
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "فتح القائمة");
+      if (restoreFocus) menuButton.focus();
     };
     menuButton.addEventListener("click", () => {
       const open = !nav.classList.contains("is-open");
       nav.classList.toggle("is-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+      if (open) {
+        const firstLink = nav.querySelector("a");
+        if (firstLink && window.innerWidth <= 800) firstLink.focus();
+      }
     });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 800) closeMenu(); });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeMenu()));
+    document.addEventListener("click", event => {
+      if (nav.classList.contains("is-open") &&
+          !nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) closeMenu(true);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 800) closeMenu();
+    });
   }
 
   document.querySelectorAll(".current-year").forEach(node => {
     node.textContent = String(new Date().getFullYear());
   });
 
+  // Native share when available, with a copy fallback on other browsers.
   document.querySelectorAll("[data-share]").forEach(button => {
     button.addEventListener("click", async () => {
-      const shareData = { title: document.title, text: "تعرّف على تطبيق رفيق المسلم", url: window.location.href.split("#")[0] };
+      const shareData = {
+        title: document.title,
+        text: "تعرّف على تطبيق رفيق المسلم",
+        url: window.location.href.split("#")[0]
+      };
       try {
-        if (navigator.share) await navigator.share(shareData);
-        else if (navigator.clipboard && window.isSecureContext) {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(shareData.url);
           button.textContent = "تم نسخ الرابط";
         } else {
@@ -71,6 +105,7 @@
     button.addEventListener("click", async () => {
       const value = button.getAttribute("data-copy") || "";
       try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(value);
         const old = button.textContent;
         button.textContent = "تم النسخ";
@@ -81,6 +116,7 @@
     });
   });
 
+  // Keep a separate local tasbih count for each selected dhikr.
   document.querySelectorAll("[data-tasbih]").forEach(widget => {
     const countNode = widget.querySelector("[data-count]");
     const targetNode = widget.querySelector("[data-target]");
@@ -89,28 +125,87 @@
     const tap = widget.querySelector("[data-tap]");
     const reset = widget.querySelector("[data-reset]");
     if (!countNode || !targetNode || !tap || !reset) return;
-    let count = Math.max(0, Number.parseInt(safeGet("rafiq-site-tasbih-count", "0"), 10) || 0);
+
+    const storageKey = () => "rafiq-site-tasbih:" +
+      encodeURIComponent(dhikrSelect ? dhikrSelect.value : "default");
+    const readCount = () => {
+      const value = Number.parseInt(safeGet(storageKey(), "0"), 10);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    };
+    let count = readCount();
+
     const render = () => {
       const target = targetSelect ? Number(targetSelect.value) : 33;
       countNode.textContent = String(count);
       targetNode.textContent = String(target);
-      if (dhikrSelect) tap.setAttribute("aria-label", "زيادة عداد " + dhikrSelect.value + "؛ العدد " + count);
+      const dhikr = dhikrSelect ? dhikrSelect.value : "الذكر";
+      tap.setAttribute("aria-label", "زيادة عداد " + dhikr + "؛ العدد " + count);
+      tap.setAttribute("aria-pressed", "false");
+      if (count >= target && target > 0) {
+        tap.setAttribute("title", "أحسنت، وصلت إلى الهدف");
+      } else {
+        tap.removeAttribute("title");
+      }
     };
+
     tap.addEventListener("click", () => {
       count += 1;
-      safeSet("rafiq-site-tasbih-count", String(count));
+      safeSet(storageKey(), String(count));
       render();
     });
     reset.addEventListener("click", () => {
       count = 0;
-      safeSet("rafiq-site-tasbih-count", "0");
+      safeSet(storageKey(), "0");
       render();
     });
-    if (dhikrSelect) dhikrSelect.addEventListener("change", render);
+    if (dhikrSelect) dhikrSelect.addEventListener("change", () => {
+      count = readCount();
+      render();
+    });
     if (targetSelect) targetSelect.addEventListener("change", render);
     render();
   });
 
+  // Instant, Arabic-aware filtering for the help centre.
+  const faqSearch = document.querySelector("[data-faq-search]");
+  if (faqSearch) {
+    const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+    const countNode = document.querySelector("[data-faq-count]");
+    const emptyNode = document.querySelector("[data-faq-empty]");
+    const clearButton = document.querySelector("[data-faq-clear]");
+    const normalize = value => value
+      .toLocaleLowerCase("ar")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/ـ/g, "")
+      .trim();
+
+    const filterFaqs = () => {
+      const query = normalize(faqSearch.value);
+      let visible = 0;
+      faqItems.forEach(item => {
+        const matches = !query || normalize(item.textContent).includes(query);
+        item.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      if (countNode) countNode.textContent = query
+        ? "عدد النتائج: " + visible
+        : "جميع الأسئلة (" + visible + ")";
+      if (emptyNode) emptyNode.hidden = visible !== 0;
+      if (clearButton) clearButton.hidden = !faqSearch.value;
+    };
+    faqSearch.addEventListener("input", filterFaqs);
+    if (clearButton) clearButton.addEventListener("click", () => {
+      faqSearch.value = "";
+      filterFaqs();
+      faqSearch.focus();
+    });
+    filterFaqs();
+  }
+
+  // Image viewer.
   const dialog = document.getElementById("image-dialog");
   if (dialog) {
     const dialogImage = dialog.querySelector("img");
@@ -130,6 +225,43 @@
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
-    dialog.addEventListener("close", () => { if (dialogImage) dialogImage.removeAttribute("src"); });
+    dialog.addEventListener("close", () => {
+      if (dialogImage) dialogImage.removeAttribute("src");
+    });
   }
+
+  // Reading progress and a discreet return-to-top control on long pages.
+  const progress = document.createElement("div");
+  progress.className = "reading-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
+  const topButton = document.createElement("button");
+  topButton.className = "back-to-top";
+  topButton.type = "button";
+  topButton.setAttribute("aria-label", "العودة إلى أعلى الصفحة");
+  topButton.title = "العودة إلى أعلى الصفحة";
+  topButton.textContent = "↑";
+  document.body.appendChild(topButton);
+
+  const reducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  topButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+
+  let scrollQueued = false;
+  const updateScrollUI = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    progress.style.transform = "scaleX(" + percent + ")";
+    topButton.classList.toggle("is-visible", window.scrollY > 420);
+    scrollQueued = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(updateScrollUI);
+  }, { passive: true });
+  updateScrollUI();
 })();

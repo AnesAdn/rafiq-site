@@ -299,9 +299,17 @@ footer strong{color:#f0d99e}
  .release-meta{gap:8px;font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){.feature-card,.gallery-card{transition:none!important}}
+</style><style>
+.privacy-details{max-width:850px;margin:22px auto 0;text-align:right;border:1px solid #d9b66f45;border-radius:18px;background:#ffffff06;padding:14px 18px}
+.privacy-details summary{color:#e9d39d;cursor:pointer;font-weight:700}
+.privacy-copy{max-height:70vh;overflow:auto;padding:10px 5px;color:#c2d4ca;font-size:.93rem;line-height:1.9}
+.privacy-copy h3{font-size:1rem;color:#f0d99e;margin:14px 0 4px}
+.privacy-copy p,.privacy-copy li{color:#c2d4ca}
+.privacy-copy ul{padding-inline-start:22px}
+.privacy-copy a{color:#f0d99e;text-underline-offset:3px}
 </style></head>
 <body>
-<nav id="start" aria-label="أقسام الموقع"><div class="wrap"><a href="#features">المزايا</a><a href="#app-gallery">صور التطبيق</a><a href="#promo-video">الفيديو</a><a href="#adhkar">أذكار</a><a href="#tasbih">المسبحة</a><a href="#faq">الأسئلة</a><a class="nav-cta" href="#download">تنزيل التطبيق</a><a href="https://github.com/AnesAdn/rafiq-app./blob/main/privacy-policy-v2.md" target="_blank" rel="noopener noreferrer">الخصوصية</a></div></nav>
+<nav id="start" aria-label="أقسام الموقع"><div class="wrap"><a href="#features">المزايا</a><a href="#app-gallery">صور التطبيق</a><a href="#promo-video">الفيديو</a><a href="#adhkar">أذكار</a><a href="#tasbih">المسبحة</a><a href="#faq">الأسئلة</a><a class="nav-cta" href="#download">تنزيل التطبيق</a><a href="#privacy-policy">الخصوصية</a></div></nav>
 <header class="hero"><div class="wrap cols"><div>
 <span class="date" id="hijri"></span><div class="hero-copy">
 <span class="hero-kicker">تطبيق عربي لأجهزة أندرويد</span>
@@ -352,7 +360,7 @@ footer strong{color:#f0d99e}
 <button type="button" id="bead" aria-label="سبّح">0</button><br><button type="button" id="reset">إعادة العدّ</button></section>
 <section id="faq"><div class="section-heading"><span class="eyebrow">هل لديك استفسار؟</span><h2>أسئلة شائعة</h2><p>إجابات سريعة حول التحميل والتثبيت.</p></div>
 <details><summary>على أي هاتف يعمل؟</summary><p>التطبيق مخصص لهواتف أندرويد.</p></details>
-<details><summary>لماذا يطلب الهاتف الإذن بالتثبيت؟</summary><p>لأن التطبيق يُنزّل كملف APK من صفحة الإصدارات الرسمية. تحقّق دائماً من أن رابط التنزيل يعود إلى مستودع رفيق المسلم الرسمي.</p></details>
+<details><summary>لماذا يطلب الهاتف الإذن بالتثبيت؟</summary><p>لأن التطبيق يُثبّت على أندرويد من ملف APK. حمّل الملف من زر التنزيل الموجود في هذه الصفحة، ولا تثبّت ملفات من مصادر غير موثوقة.</p></details>
 <details><summary>هل توجد إعلانات؟</summary><p>قد يعرض التطبيق شريطاً إعلانياً.</p></details></section>
 <section id="download" class="tas download-section" aria-labelledby="download-title">
 <div class="download-card">
@@ -387,6 +395,24 @@ footer strong{color:#f0d99e}
 <footer>
   <p><strong>رفيق المسلم</strong> — رفيقك في الصلاة والذكر والقرآن.</p>
   <p>نسعد بزيارتك، ونسأل الله أن يجعل التطبيق عوناً لك على الخير.</p>
+<details id="privacy-policy" class="privacy-details">
+<summary>سياسة الخصوصية</summary>
+<div class="privacy-copy">
+<p><strong>آخر تحديث:</strong> 2 ديسمبر 2026</p>
+<h3>1. مقدمة</h3><p>تطبيق رفيق المسلم تطبيق إسلامي يقدّم مجموعة من الخدمات والميزات. توضّح هذه السياسة كيفية جمع المعلومات واستخدامها وتخزينها وحمايتها عند استخدام التطبيق.</p>
+<h3>2. المعلومات التي قد تتم معالجتها</h3><p>بحسب الميزات التي تستخدمها والأذونات التي تمنحها، قد يعالج التطبيق:</p>
+<ul><li>معلومات الحساب، مثل البريد الإلكتروني ومعرّفات المصادقة.</li><li>معلومات الملف الشخصي التي تختار تقديمها، مثل اسم المستخدم.</li><li>بيانات المستخدم والتفضيلات التي تتم مزامنتها عبر Firebase Firestore.</li><li>معلومات الموقع عند منح الإذن، لاستخدام ميزات تعتمد على الموقع مثل مواقيت الصلاة واتجاه القبلة.</li><li>معلومات تقنية وإعلانية قد تعالجها خدمة Google AdMob.</li></ul>
+<h3>3. Firebase وتسجيل الدخول</h3><p>يستخدم التطبيق Firebase Authentication لدعم تسجيل الدخول عبر Google والبريد الإلكتروني وكلمة المرور. وقد تُستخدم Firebase Firestore لحفظ بعض المعلومات المرتبطة بالمستخدم ومزامنتها.</p><p>تخضع هذه الخدمات لسياسة الخصوصية الخاصة بـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>.</p>
+<h3>4. الإعلانات</h3><p>يستخدم التطبيق Google AdMob لعرض الإعلانات. وقد تعالج الخدمة معرّفات الجهاز ومعلومات أخرى لتقديم الإعلانات وقياسها وتخصيصها، وفق متطلبات الموافقة والسياسات المعمول بها. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">سياسات إعلانات Google</a>.</p>
+<h3>5. معلومات الموقع</h3><p>عند منح إذن الموقع، قد يستخدم التطبيق موقع جهازك لحساب مواقيت الصلاة وتحديد اتجاه القبلة. ويمكنك إدارة إذن الموقع أو إلغاؤه من إعدادات جهازك.</p>
+<h3>6. تخزين البيانات وأمانها</h3><p>قد تُخزّن بعض المعلومات المرتبطة بالحساب وتتم مزامنتها باستخدام خدمات Firebase. نتخذ تدابير معقولة لحماية معلومات المستخدم، لكن لا يمكن ضمان أمان أي وسيلة إلكترونية للتخزين أو النقل بشكل مطلق.</p>
+<h3>7. مشاركة البيانات</h3><p>لا نبيع المعلومات الشخصية للمستخدمين. وقد تتم معالجة المعلومات من خلال مزوّدي الخدمات الضروريين لتشغيل التطبيق، ومنهم Firebase وGoogle AdMob، وفق سياسات الخصوصية الخاصة بهم.</p>
+<h3>8. خصوصية الأطفال</h3><p>لا يجمع التطبيق عن علم معلومات شخصية من الأطفال دون موافقة أبوية مناسبة، حيثما يتطلب القانون المعمول به ذلك.</p>
+<h3>9. حذف البيانات وخيارات المستخدم</h3><p>يمكن للمستخدم إدارة أذونات التطبيق من إعدادات الجهاز. ولطلب حذف الحساب أو البيانات المرتبطة به والمزامنة، يرجى التواصل مع المطوّر عبر البريد الإلكتروني أدناه.</p>
+<h3>10. تحديث سياسة الخصوصية</h3><p>قد تُحدّث هذه السياسة من وقت لآخر، وسيتم تحديث محتواها عند إجراء أي تغيير.</p>
+<h3>11. التواصل</h3><p>للاستفسارات المتعلقة بالخصوصية أو لطلب حذف الحساب والبيانات، تواصل معنا عبر: <a href="mailto:anesdeux@gmail.com">anesdeux@gmail.com</a>.</p>
+</div>
+</details>
 </footer>
 <a id="top" href="#start" aria-label="العودة إلى الأعلى">↑</a>
 <script>

@@ -264,4 +264,47 @@
     window.requestAnimationFrame(updateScrollUI);
   }, { passive: true });
   updateScrollUI();
+
+  // Filter the screenshot gallery without reloading the page.
+  const screenFilters = Array.from(document.querySelectorAll("[data-screen-filter]"));
+  const screenCards = Array.from(document.querySelectorAll("[data-screen-card]"));
+  const screenCount = document.querySelector("[data-screen-count]");
+  if (screenFilters.length && screenCards.length) {
+    const applyScreenFilter = filter => {
+      let visible = 0;
+      screenCards.forEach(card => {
+        const show = filter === "all" || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      screenFilters.forEach(button => {
+        const active = button.dataset.screenFilter === filter;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      if (screenCount) screenCount.textContent = visible + " واجهات معروضة";
+    };
+    screenFilters.forEach(button => button.addEventListener("click", () => {
+      applyScreenFilter(button.dataset.screenFilter || "all");
+    }));
+    applyScreenFilter("all");
+  }
+
+  // Add subtle reveal effects only when motion is allowed.
+  const motionAllowed = !reducedMotion && "IntersectionObserver" in window;
+  if (motionAllowed) {
+    const revealItems = document.querySelectorAll(
+      ".feature-card, .feature-detail, .showcase-tile, .step-card, .contact-card, .cta-band"
+    );
+    revealItems.forEach(item => item.classList.add("reveal-pending"));
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("reveal-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealItems.forEach(item => revealObserver.observe(item));
+  }
+
 })();

@@ -21,13 +21,16 @@
   root.dataset.theme = savedTheme === "light" || (!savedTheme && prefersLight) ? "light" : "dark";
 
   const themeButton = document.querySelector("[data-theme-toggle]");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const renderTheme = () => {
-    if (!themeButton) return;
     const light = root.dataset.theme === "light";
-    themeButton.textContent = light ? "☾" : "☼";
-    themeButton.setAttribute("aria-label", light ? "تفعيل المظهر الداكن" : "تفعيل المظهر الفاتح");
-    themeButton.setAttribute("aria-pressed", String(light));
-    themeButton.title = light ? "المظهر الداكن" : "المظهر الفاتح";
+    if (themeButton) {
+      themeButton.textContent = light ? "☾" : "☼";
+      themeButton.setAttribute("aria-label", light ? "تفعيل المظهر الداكن" : "تفعيل المظهر الفاتح");
+      themeButton.setAttribute("aria-pressed", String(light));
+      themeButton.title = light ? "المظهر الداكن" : "المظهر الفاتح";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#f4f7f3" : "#071b18");
   };
   if (themeButton) {
     renderTheme();
@@ -344,6 +347,13 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
     revealItems.forEach(item => revealObserver.observe(item));
+  }
+
+  // Register a lightweight offline cache for the static site.
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+    }, { once: true });
   }
 
 })();

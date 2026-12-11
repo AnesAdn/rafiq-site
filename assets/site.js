@@ -205,28 +205,67 @@
     filterFaqs();
   }
 
-  // Image viewer.
+  // Accessible image viewer with previous/next navigation.
   const dialog = document.getElementById("image-dialog");
   if (dialog) {
     const dialogImage = dialog.querySelector("img");
     const closeButton = dialog.querySelector("[data-lightbox-close]");
+    const previousButton = dialog.querySelector("[data-lightbox-prev]");
+    const nextButton = dialog.querySelector("[data-lightbox-next]");
+    const caption = dialog.querySelector("[data-lightbox-caption]");
+    let activeGallery = [];
+    let activeIndex = 0;
+    let lastOpener = null;
+
+    const visibleGallery = () => Array.from(document.querySelectorAll("[data-lightbox]"))
+      .filter(button => !button.hidden && button.querySelector("img"));
+
+    const renderLightbox = () => {
+      const button = activeGallery[activeIndex];
+      const image = button && button.querySelector("img");
+      if (!image || !dialogImage) return;
+      dialogImage.src = image.currentSrc || image.src;
+      dialogImage.alt = image.alt || "صورة من تطبيق رفيق المسلم";
+      if (caption) {
+        const title = button.querySelector(".screen-meta strong, span");
+        caption.textContent = title ? title.textContent.trim() : image.alt;
+      }
+      if (previousButton) previousButton.disabled = activeGallery.length < 2;
+      if (nextButton) nextButton.disabled = activeGallery.length < 2;
+    };
+
+    const moveLightbox = direction => {
+      if (!activeGallery.length) return;
+      activeIndex = (activeIndex + direction + activeGallery.length) % activeGallery.length;
+      renderLightbox();
+    };
+
     document.querySelectorAll("[data-lightbox]").forEach(button => {
       button.addEventListener("click", () => {
-        const image = button.querySelector("img");
-        if (!image || !dialogImage) return;
-        dialogImage.src = image.currentSrc || image.src;
-        dialogImage.alt = image.alt || "صورة من تطبيق رفيق المسلم";
+        activeGallery = visibleGallery();
+        activeIndex = activeGallery.indexOf(button);
+        if (activeIndex < 0) return;
+        lastOpener = button;
+        renderLightbox();
         if (typeof dialog.showModal === "function") dialog.showModal();
         else dialog.setAttribute("open", "");
         if (closeButton) closeButton.focus();
       });
     });
+
     if (closeButton) closeButton.addEventListener("click", () => dialog.close());
+    if (previousButton) previousButton.addEventListener("click", () => moveLightbox(-1));
+    if (nextButton) nextButton.addEventListener("click", () => moveLightbox(1));
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); moveLightbox(1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); moveLightbox(-1); }
+    });
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
       if (dialogImage) dialogImage.removeAttribute("src");
+      if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
     });
   }
 

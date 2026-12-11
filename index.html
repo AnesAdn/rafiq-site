@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<title>رفيق المسلم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="موقع تعريفي لتطبيق رفيق المسلم على أندرويد: مواقيت الصلاة والأذكار والقرآن، مع مسبحة تفاعلية. Landing page for an Arabic Islamic app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* layout: night-sky hero with mihrab arch, three features, tasbih, download */
+:root{--bg:#f6f8f7;--fg:#132a2e;--muted:#4d6468;--line:#d5e0de;--night:#0f3440;--on:#eef6f4;--gold:#d9a93f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b20;--fg:#e6f0ee;--muted:#9db4b6;--line:#22393f;--night:#12414f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1b20;--fg:#e6f0ee;--muted:#9db4b6;--line:#22393f;--night:#12414f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:18px/1.8 Tajawal,Tahoma,sans-serif;direction:rtl}
+h1,h2,h3{font-family:'Reem Kufi',Tahoma,sans-serif;line-height:1.35;margin:0}
+.wrap{max-width:900px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--night);color:var(--on);text-align:center;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:48px}
+.arch{max-width:460px;margin:auto;border:2px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;padding:72px 20px 12px}
+h1{font-size:clamp(2.4rem,11vw,3.8rem)}
+.btn{display:inline-block;font:700 1rem Tajawal,Tahoma,sans-serif;background:var(--gold);color:#132a2e;border:0;border-radius:8px;padding:12px 28px;cursor:pointer;text-decoration:none}
+section{padding-block:40px;border-bottom:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:16px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.feat div{border-top:3px solid var(--gold);padding-top:12px}
+p{margin:8px 0;color:var(--muted)}.hero p{color:var(--on)}
+.tas{text-align:center}
+#bead{width:170px;height:170px;border-radius:50%;border:8px double var(--gold);background:var(--night);color:var(--on);font:700 3rem 'Reem Kufi',Tahoma;cursor:pointer;margin:12px}
+#reset{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:6px 18px;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{text-align:center;padding-block:24px;color:var(--muted)}
+.phone{width:230px;margin:20px auto 0;border:8px solid var(--night);border-radius:30px;padding:24px 14px;display:flex;flex-direction:column;gap:12px;text-align:center}.phone span{border:1px solid var(--line);border-radius:10px;padding:10px}
+
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section{scroll-margin-top:70px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:10}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding-block:8px;font-size:.95rem}
+nav a{color:var(--fg);text-decoration:none}
+.hero{text-align:start;background:radial-gradient(circle at 20% 15%,#1d5666,transparent 60%),var(--night)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;align-items:center}
+.ghost{background:none;border:1px solid var(--gold);color:var(--on);margin-inline-start:8px}
+.hero .phone{border-color:var(--gold);background:var(--bg);color:var(--fg);margin-block:0}
+.phone{width:min(260px,100%);min-height:400px;box-sizing:border-box;justify-content:flex-start}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tabs button,.dk button{font:inherit;border:1px solid var(--line);background:none;color:var(--fg);border-radius:20px;padding:6px 18px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--night);color:var(--on);border-color:var(--gold)}
+.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dk div{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+ol{padding-inline-start:24px}
+details{border-bottom:1px solid var(--line);padding-block:10px}summary{cursor:pointer;font-weight:700}
+</style>
+<nav aria-label="أقسام الموقع"><div class="wrap"><a href="#features">المزايا</a><a href="#preview">جولة</a><a href="#adhkar">أذكار</a><a href="#tasbih">المسبحة</a><a href="#faq">أسئلة</a><a href="#download">التحميل</a></div></nav>
+<header class="hero"><div class="wrap cols"><div>
+<h1>رفيق المسلم</h1><p>رفيقك في يومك: مواقيت الصلاة والأذكار والقرآن الكريم في تطبيق عربي واحد لأندرويد.</p>
+<p><a class="btn" href="#download">تحميل التطبيق</a> <a class="btn ghost" href="#preview">جولة سريعة</a></p></div>
+<div class="phone" aria-hidden="true"><strong>مواقيت الصلاة</strong><span>الفجر</span><span>الظهر</span><span>العصر</span><span>المغرب</span><span>العشاء</span></div></div></header>
+<main class="wrap">
+<section id="features"><h2>كل ما تحتاجه في مكان واحد</h2><div class="feat">
+<div><h3>مواقيت الصلاة</h3><p>الصلوات الخمس أمامك في شاشة واحدة واضحة.</p></div>
+<div><h3>الأذكار</h3><p>أذكار الصباح والمساء قريبة منك كل يوم.</p></div>
+<div><h3>القرآن الكريم</h3><p>اقرأ وردك اليومي من هاتفك.</p></div></div></section>
+<section id="preview" class="tas"><h2>جولة في التطبيق</h2><div class="tabs">
+<button data-s="p" aria-pressed="true">المواقيت</button><button data-s="a" aria-pressed="false">الأذكار</button><button data-s="q" aria-pressed="false">القرآن</button></div>
+<div class="phone scr" data-s="p" ><span>الفجر</span><span>الظهر</span><span>العصر</span><span>المغرب</span><span>العشاء</span></div><div class="phone scr" data-s="a" hidden><span>أذكار الصباح</span><span>أذكار المساء</span></div><div class="phone scr" data-s="q" hidden><span>سورة الفاتحة</span><span>سورة البقرة</span><span>سورة آل عمران</span></div>
+<p><small>رسم توضيحي وليس لقطة من التطبيق</small></p></section>
+<section id="adhkar"><h2>من الأذكار</h2><p>اضغط للعدّ.</p><div class="dk">
+<div><h3>سبحان الله وبحمده</h3><button dir="ltr" data-max="100">0 / 100</button></div><div><h3>أستغفر الله وأتوب إليه</h3><button dir="ltr" data-max="100">0 / 100</button></div><div><h3>حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم</h3><button dir="ltr" data-max="7">0 / 7</button></div></div></section>
+<section id="tasbih" class="tas"><h2>سبّح الآن</h2><p id="dhikr" aria-live="polite">سبحان الله</p>
+<button id="bead" aria-label="سبّح">0</button><br><button id="reset">إعادة العدّ</button></section>
+<section id="faq"><h2>أسئلة شائعة</h2>
+<details><summary>على أي هاتف يعمل؟</summary><p>التطبيق مخصص لهواتف أندرويد.</p></details>
+<details><summary>لماذا يطلب الهاتف الإذن بالتثبيت؟</summary><p>لأن ملف APK يأتي من خارج متجر Google Play. ثبّته فقط إذا حمّلته من هذا الموقع.</p></details>
+<details><summary>هل توجد إعلانات؟</summary><p>قد يعرض التطبيق شريطاً إعلانياً.</p></details></section>
+<section id="download" class="tas"><h2>حمّل رفيق المسلم</h2><p><a class="btn" href="rafiq-almuslim.apk" download>تحميل APK لأندرويد</a></p><ol style="display:inline-block;text-align:start"><li>حمّل الملف.</li><li>افتحه واسمح بالتثبيت إذا طُلب منك.</li><li>ثبّت التطبيق وافتحه.</li></ol></section>
+</main>
+<footer>رفيق المسلم</footer>
+<script>
+const L=["سبحان الله","الحمد لله","الله أكبر"];let n=0;
+const b=document.getElementById('bead'),d=document.getElementById('dhikr');
+function show(){b.textContent=n;d.textContent=L[Math.floor(n/33)%3]}
+b.onclick=()=>{n++;show()};document.getElementById('reset').onclick=()=>{n=0;show()};
+
+document.querySelectorAll('.tabs button').forEach(t=>t.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));
+document.querySelectorAll('.scr').forEach(x=>x.hidden=x.dataset.s!==t.dataset.s)});
+document.querySelectorAll('.dk button').forEach(x=>{let c=0;const m=+x.dataset.max;x.onclick=()=>{c=c>=m?0:c+1;x.textContent=c+' / '+m}});
+</script>
+</body></html>

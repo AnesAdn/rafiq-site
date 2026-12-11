@@ -4,6 +4,7 @@ const CACHE_NAME = "rafiq-site-static-v1";
 const CORE_FILES = [
   "./",
   "./index.html",
+  "./offline.html",
   "./features.html",
   "./screenshots.html",
   "./download.html",
@@ -55,7 +56,7 @@ self.addEventListener("fetch", event => {
         return fresh;
       } catch (_) {
         const cached = await caches.match(request, { ignoreSearch: true });
-        return cached || caches.match("./index.html");
+        return cached || caches.match("./offline.html") || caches.match("./index.html");
       }
     })());
     return;

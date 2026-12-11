@@ -356,4 +356,76 @@
     }, { once: true });
   }
 
+
+  // Interactive product preview: switch between real app screenshots.
+  const experienceTabs = Array.from(document.querySelectorAll("[data-experience-tab]"));
+  if (experienceTabs.length) {
+    const previewImage = document.querySelector("[data-experience-image]");
+    const eyebrow = document.querySelector("[data-experience-eyebrow]");
+    const title = document.querySelector("[data-experience-title]");
+    const description = document.querySelector("[data-experience-description]");
+    const index = document.querySelector("[data-experience-index]");
+    const moreLink = document.querySelector("[data-experience-link]");
+
+    const activateExperience = button => {
+      experienceTabs.forEach(tab => {
+        const active = tab === button;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-pressed", String(active));
+      });
+      if (eyebrow) eyebrow.textContent = button.dataset.eyebrow || "";
+      if (title) title.textContent = button.dataset.title || "";
+      if (description) description.textContent = button.dataset.description || "";
+      if (index) index.textContent = button.textContent.match(/\b0[1-3]\b/)?.[0] || "01";
+      if (moreLink && button.dataset.link) moreLink.href = button.dataset.link;
+
+      if (previewImage && button.dataset.image) {
+        previewImage.classList.add("is-changing");
+        const nextImage = new Image();
+        nextImage.onload = () => {
+          previewImage.src = button.dataset.image;
+          previewImage.alt = button.dataset.alt || "واجهة من تطبيق رفيق المسلم";
+          requestAnimationFrame(() => previewImage.classList.remove("is-changing"));
+        };
+        nextImage.onerror = () => previewImage.classList.remove("is-changing");
+        nextImage.src = button.dataset.image;
+      }
+    };
+    experienceTabs.forEach((button, position) => {
+      button.addEventListener("click", () => activateExperience(button));
+      button.addEventListener("keydown", event => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp" &&
+            event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const step = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
+        const next = experienceTabs[(position + step + experienceTabs.length) % experienceTabs.length];
+        next.focus();
+        activateExperience(next);
+      });
+    });
+  }
+
+  // Restrained 3D pointer lighting for large cards on precise-pointer devices.
+  const finePointer = window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll(".bento-card, .showcase-tile").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--spot-x", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--spot-y", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--tilt-x", ((.5 - y) * 2.2).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", ((x - .5) * 2.2).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--spot-x");
+        card.style.removeProperty("--spot-y");
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+      });
+    });
+  }
+
 })();

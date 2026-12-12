@@ -1,0 +1,71 @@
+{
+  "name": "رفيق المسلم",
+  "short_name": "رفيق المسلم",
+  "description": "موقع تطبيق رفيق المسلم: الصلاة والقرآن والأذكار وأدوات يومية لأجهزة Android.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#071b18",
+  "theme_color": "#071b18",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تحميل التطبيق",
+      "short_name": "التحميل",
+      "description": "انتقل إلى صفحة تنزيل تطبيق رفيق المسلم",
+      "url": "./download.html",
+      "icons": [
+        {
+          "src": "assets/logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "مزايا التطبيق",
+      "short_name": "المزايا",
+      "description": "استكشف مزايا رفيق المسلم",
+      "url": "./features.html",
+      "icons": [
+        {
+          "src": "assets/logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "مركز المساعدة",
+      "short_name": "المساعدة",
+      "description": "احصل على المساعدة",
+      "url": "./help.html",
+      "icons": [
+        {
+          "src": "assets/logo.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

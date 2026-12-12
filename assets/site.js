@@ -349,6 +349,43 @@
     revealItems.forEach(item => revealObserver.observe(item));
   }
 
+  // Offer native installation when the browser supports the install prompt.
+  const installButtons = Array.from(document.querySelectorAll("[data-install-app]"));
+  let deferredInstallPrompt = null;
+  const runningStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+  if (installButtons.length && !runningStandalone) {
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButtons.forEach(button => { button.hidden = false; });
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installButtons.forEach(button => { button.hidden = true; });
+    });
+
+    installButtons.forEach(button => {
+      button.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        button.disabled = true;
+        try {
+          await promptEvent.prompt();
+          await promptEvent.userChoice;
+        } catch (_) {
+          // The browser owns the installation UI and may dismiss it.
+        } finally {
+          button.disabled = false;
+          installButtons.forEach(item => { item.hidden = true; });
+        }
+      });
+    });
+  }
+
   // Register a lightweight offline cache for the static site.
   if ("serviceWorker" in navigator && window.location.protocol === "https:") {
     window.addEventListener("load", () => {

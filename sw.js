@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "rafiq-site-static-v2";
+const CACHE_NAME = "rafiq-site-static-v3";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -21,7 +21,9 @@ const CORE_FILES = [
   "./assets/quran.jpg",
   "./assets/screen-a.jpg",
   "./assets/screen-d.jpg",
-  "./assets/tasbih.jpg"
+  "./assets/tasbih.jpg",
+  "./assets/pwa-icon-192.png",
+  "./assets/pwa-icon-512.png"
 ];
 
 self.addEventListener("install", event => {

@@ -855,3 +855,32 @@ body { letter-spacing: -.012em; }
   .pwa-install-button { transition:none; }
   .pwa-install-button:hover { transform:none; }
 }
+
+/* Dedicated worship guide */
+.guide-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.guide-intro{max-width:760px;margin:0 auto 34px;text-align:center}
+.guide-intro h2{margin:8px 0;font-size:clamp(1.7rem,3vw,2.35rem)}
+.guide-intro p{color:var(--muted)}
+.guide-feature-grid{display:grid;gap:22px}
+.guide-feature-card{display:grid;grid-template-columns:minmax(220px,.78fr) 1.22fr;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
+.guide-feature-card:nth-child(even){grid-template-columns:1.22fr minmax(220px,.78fr)}
+.guide-feature-card:nth-child(even)>img{order:2}
+.guide-feature-card>img{width:100%;height:100%;min-height:300px;max-height:430px;object-fit:cover;background:var(--bg-soft)}
+.guide-feature-body{padding:clamp(22px,4vw,38px)}
+.guide-number{color:var(--gold-2);font-size:.82rem;font-weight:900}
+.guide-feature-body h2{margin:9px 0;font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.guide-feature-body p,.guide-feature-body li{color:var(--muted);line-height:1.9}
+.guide-feature-body ul{padding-inline-start:20px}
+.guide-feature-body .text-link{display:inline-flex;margin-top:8px}
+.guide-tasbih{display:grid;grid-template-columns:1fr minmax(220px,.7fr);gap:28px;align-items:center;margin-top:42px;padding:clamp(22px,4vw,38px);border:1px solid rgba(232,196,119,.28);border-radius:26px;background:linear-gradient(145deg,#103b30,#071b18);color:#f4f5ed}
+.guide-tasbih h2{margin:8px 0;font-size:clamp(1.5rem,3vw,2rem)}
+.guide-tasbih p{color:#c4d6cb;line-height:1.9}
+.guide-tasbih label{display:block;margin:12px 0 5px;color:#e8d7aa;font-weight:800}
+.guide-tasbih select{min-height:44px;min-width:150px;margin-inline-end:8px;padding:8px 12px;border:1px solid rgba(232,196,119,.35);border-radius:11px;background:#0b2922;color:#fff;font:inherit}
+.guide-counter{display:grid;justify-items:center;gap:9px;padding:20px;border:1px solid rgba(232,196,119,.28);border-radius:20px;background:rgba(255,255,255,.045)}
+.guide-counter>span{color:#c4d6cb;font-size:.9rem}
+.guide-counter>strong{color:#f2dca8;font-size:clamp(3rem,8vw,4.5rem);line-height:1.15;font-variant-numeric:tabular-nums}
+.guide-counter .btn{width:100%;justify-content:center}
+.guide-counter .text-button{color:#e6d9b9}
+@media(max-width:700px){.guide-feature-card,.guide-feature-card:nth-child(even){grid-template-columns:1fr}.guide-feature-card:nth-child(even)>img{order:0}.guide-feature-card>img{min-height:0;height:auto;max-height:440px;aspect-ratio:4/3;object-fit:cover}.guide-tasbih{grid-template-columns:1fr}.guide-tasbih select{width:100%;margin:5px 0}.guide-hero-actions .btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.guide-feature-card{transition:none}}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anesadn.github.io/rafiq-site/sitemap.xml
+Sitemap: https://rafiq-al-muslim-dz.pages.dev/sitemap.xml

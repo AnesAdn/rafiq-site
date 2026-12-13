@@ -66,6 +66,13 @@
       ]
     },
     {
+      "name": "دليل العبادة",
+      "short_name": "الدليل",
+      "description": "دليل الصلاة والقرآن والأذكار",
+      "url": "./guide.html",
+      "icons": [{"src": "assets/pwa-icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    },
+    {
       "name": "مركز المساعدة",
       "short_name": "المساعدة",
       "description": "احصل على المساعدة",

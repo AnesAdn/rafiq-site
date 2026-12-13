@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "rafiq-site-static-v4";
+const CACHE_NAME = "rafiq-site-static-v5";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE_FILES = [
   "./404.html",
   "./manifest.webmanifest",
   "./features.html",
+  "./guide.html",
   "./screenshots.html",
   "./download.html",
   "./help.html",
